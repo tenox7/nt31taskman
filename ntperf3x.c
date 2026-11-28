@@ -1,4 +1,4 @@
-/* NTPERF R4 - shared UI for NT 3.x x86 and modern Win64.
+/* NTPERF R5 - shared UI for NT 3.x x86 and modern Win64.
  * Plain USER/GDI, no CRT or common controls. PSAPI is Win64-only.
  * See README.md for the historical structure references and test limits.
  */
@@ -377,7 +377,7 @@ static void copyDiagnostics(HWND hwnd)
     memoryValues[6]=sample.pagedKB; memoryValues[7]=sample.nonpagedKB;
     for (i=0;i<8;++i) formatSize(values[i],memoryValues[i]);
     wsprintfA(buffer,
-        "NTPERF R4 (%s)\r\nWindows version: %lu.%lu build %lu\r\n"
+        "NTPERF R5 (%s)\r\nWindows version: %lu.%lu build %lu\r\n"
         "Processors: %lu; page size: %lu\r\n"
         "Sampling status: CPU=%08lX Performance=%08lX Processes=%08lX Handles=%08lX\r\n"
         "Process query=%08lX (Processes above includes decoding); memory Win32 error=%lu\r\n"
@@ -489,7 +489,7 @@ static LRESULT CALLBACK windowProc(HWND hwnd, UINT message, WPARAM wp, LPARAM lp
         } else if (command == ID_REFRESH) takeSample();
         else if (command == ID_COPY) copyDiagnostics(hwnd);
         else if (command == ID_ABOUT) MessageBoxA(hwnd,
-            "NTPERF R4\nNT 4-style performance graphs for NT 3.x and Win64.\n\n"
+            "NTPERF R5\nNT 4-style performance graphs for NT 3.x and Win64.\n\n"
             "Green: total CPU / committed memory.\nRed (optional): busy kernel CPU.\n"
             "Memory history is scaled to the current commit limit.\n\n"
             "F5: sample now   Space: pause/resume\n"
